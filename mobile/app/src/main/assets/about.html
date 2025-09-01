@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Amdar</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+      .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+      .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 16px; }
+      .h1 { font-size: 20px; font-weight: 700; }
+      .h2 { font-size: 16px; font-weight: 700; margin-top: 16px; }
+      .kv { margin-top: 10px; }
+      .kv div { margin: 6px 0; }
+      .list { margin-top: 8px; padding-left: 18px; }
+      a { color: #22c55e; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="h1" id="name">Amdar</div>
+        <div id="title" class="subtitle"></div>
+        <div class="kv" id="basics"></div>
+
+        <div class="h2">Contact</div>
+        <div id="contact"></div>
+
+        <div class="h2">Offices</div>
+        <ul id="offices" class="list"></ul>
+
+        <div class="h2">Key Initiatives</div>
+        <ul id="initiatives" class="list"></ul>
+
+        <div class="h2">Terms in Office</div>
+        <ul id="terms" class="list"></ul>
+
+        <div class="h2">Useful Links</div>
+        <ul id="links" class="list"></ul>
+
+        <div class="h2">Sources</div>
+        <ul id="sources" class="list"></ul>
+      </div>
+    </div>
+
+    <script>
+      async function loadProfile() {
+        try {
+          const res = await fetch('profile.json');
+          const p = await res.json();
+          // Show Marathi if device language is Marathi
+          const isMr = (navigator.language || '').toLowerCase().startsWith('mr');
+          document.getElementById('name').textContent = isMr && p.name_mr ? p.name_mr : (p.name || 'Amdar');
+          document.getElementById('title').textContent = isMr && p.title_mr ? p.title_mr : (p.title || '');
+
+          const basics = [];
+          const constituency = isMr && p.constituency_mr ? p.constituency_mr : p.constituency;
+          const party = isMr && p.party_mr ? p.party_mr : p.party;
+          if (constituency) basics.push((isMr ? 'मतदारसंघ' : 'Constituency') + ': ' + constituency);
+          if (party) basics.push((isMr ? 'पक्ष' : 'Party') + ': ' + party);
+          if (p.tenure) basics.push((isMr ? 'कार्यकाळ' : 'Tenure') + ': ' + p.tenure);
+          document.getElementById('basics').innerHTML = basics.map(t => `<div>${t}</div>`).join('');
+
+          const contact = [];
+          if (p.phone) contact.push('Phone: ' + p.phone);
+          if (p.email) contact.push('Email: ' + p.email);
+          if (p.website) contact.push('Website: <a href="' + p.website + '">' + p.website + '</a>');
+          document.getElementById('contact').innerHTML = contact.map(t => `<div>${t}</div>`).join('');
+
+          const offices = p.offices || [];
+          document.getElementById('offices').innerHTML = offices.map(o => `<li>${o}</li>`).join('');
+
+          const initiatives = p.initiatives || [];
+          document.getElementById('initiatives').innerHTML = initiatives.map(i => `<li>${i}</li>`).join('');
+
+          const links = p.links || [];
+          document.getElementById('links').innerHTML = links.map(l => `<li><a href="${l.url}">${l.title}</a></li>`).join('');
+
+          const sources = p.sources || [];
+          document.getElementById('sources').innerHTML = sources.map(s => `<li><a href="${s.url}">${s.title}</a>${s.note ? ' — ' + s.note : ''}</li>`).join('');
+
+          const terms = p.terms || [];
+          document.getElementById('terms').innerHTML = terms.map(t => `<li>${t}</li>`).join('');
+        } catch (e) {
+          document.body.innerHTML = '<div class="container"><div class="card">Could not load profile.</div></div>'
+        }
+      }
+      loadProfile();
+    </script>
+  </body>
+  </html>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pm-kisan",
+    "title": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+    "description": "Income support to small and marginal farmers across India.",
+    "eligibility": "Farmer families with cultivable land up to the prescribed limits as per records.",
+    "benefits": "Rs. 6,000 per year in three equal installments.",
+    "documents": "Aadhaar, bank passbook, land ownership documents.",
+    "how_to_apply": "Apply online at pmkisan.gov.in or via local agriculture office.",
+    "category": "Farmer Support",
+    "state": "Maharashtra",
+    "tags": ["farmer", "income", "support", "central"]
+  },
+  {
+    "id": "maha-sharad",
+    "title": "Maha Sharad Portal – Divyangjan Empowerment",
+    "description": "Platform for Persons with Disabilities (Divyang) to get assistive devices and support.",
+    "eligibility": "Residents of Maharashtra with certified disability as per norms.",
+    "benefits": "Registration, matching donors, assistive devices camps, scheme information.",
+    "documents": "Disability certificate, Aadhaar, address proof, recent photo.",
+    "how_to_apply": "Register at mahasharad.in or visit the Social Justice Dept office.",
+    "category": "Social Welfare",
+    "state": "Maharashtra",
+    "tags": ["divyang", "disability", "assistive devices", "welfare"]
+  },
+  {
+    "id": "shiv-bhojan",
+    "title": "Shiv Bhojan Thali",
+    "description": "Subsidized nutritious meal for the needy in Maharashtra.",
+    "eligibility": "Open to all needy persons; priority to vulnerable groups.",
+    "benefits": "Low-cost thali at designated centers.",
+    "documents": "Usually not required at point of service.",
+    "how_to_apply": "Locate nearest Shiv Bhojan center via district portal or helpline.",
+    "category": "Food Security",
+    "state": "Maharashtra",
+    "tags": ["food", "nutrition", "thali", "state"]
+  },
+  {
+    "id": "maha-farmer-accident",
+    "title": "Maharashtra Farmer Accident Insurance Scheme",
+    "description": "Insurance coverage for farmers in case of accidental death or disability.",
+    "eligibility": "Farmers registered in state records; includes certain family members as per policy.",
+    "benefits": "Financial assistance to nominee in case of accident.",
+    "documents": "Aadhaar, bank details, incident documents as applicable.",
+    "how_to_apply": "Register via Taluka Agriculture Office or district portal; claims via insurer.",
+    "category": "Insurance",
+    "state": "Maharashtra",
+    "tags": ["farmer", "insurance", "accident"]
+  }
+]
